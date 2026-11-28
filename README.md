@@ -1,37 +1,51 @@
 # python-input
 
-A simple pure-rust implementation of python's input function.
+[![crates.io](https://img.shields.io/crates/v/python-input.svg)](https://crates.io/crates/python-input)
+[![docs.rs](https://img.shields.io/docsrs/python-input)](https://docs.rs/python-input)
+[![CI](https://github.com/maxslarsson/python-input/actions/workflows/ci.yml/badge.svg)](https://github.com/maxslarsson/python-input/actions/workflows/ci.yml)
 
-## Functions
+Python's [`input()`](https://docs.python.org/3/library/functions.html#input) for Rust: print a prompt, read a line from stdin. No dependencies.
 
-There is currently only one function, the `input` function.
+## Install
 
-### Input Function
-
-The input function takes one parameter, a string which is printed to the console as a prompt to the user.
-
-## Example Code
-
-### Add the following to your `Cargo.toml` file
-
-```toml
-[dependencies]
-...
-python-input = "0.8.0"
-...
+```sh
+cargo add python-input
 ```
 
-### Add the following to your rust file(s)
+## Usage
 
 ```rust
-extern crate python_input;
-
 use python_input::input;
 
 fn main() {
-  let name = input("What is your name? ");
-  let age = input("How old are you? ");
+    let name = input("What is your name? ");
+    let age = input("How old are you? ");
 
-  println!("Hello {}, you are {} years old.", name, age);
+    println!("Hello {name}, you are {age} years old.");
 }
 ```
+
+`input` panics on I/O errors and returns an empty string at end of input. To handle those yourself, use `try_input`, which returns `io::Result<Option<String>>` with `None` at end of input:
+
+```rust
+use python_input::try_input;
+
+fn main() -> std::io::Result<()> {
+    while let Some(line) = try_input("> ")? {
+        println!("{line}");
+    }
+    Ok(())
+}
+```
+
+Both strip the trailing `\n` or `\r\n`, and nothing else.
+
+Run the examples with `cargo run --example greet` or `cargo run --example echo`.
+
+## Rust version support
+
+Requires Rust 1.58 or newer.
+
+## License
+
+MIT
