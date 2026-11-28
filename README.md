@@ -4,7 +4,7 @@
 [![docs.rs](https://img.shields.io/docsrs/python-input)](https://docs.rs/python-input)
 [![CI](https://github.com/maxslarsson/python-input/actions/workflows/ci.yml/badge.svg)](https://github.com/maxslarsson/python-input/actions/workflows/ci.yml)
 
-Python's [`input()`](https://docs.python.org/3/library/functions.html#input) for Rust: print a prompt, read a line from stdin. No dependencies.
+Python's [`input()`](https://docs.python.org/3/library/functions.html#input) for Rust. No dependencies.
 
 ## Install
 
@@ -25,7 +25,7 @@ fn main() {
 }
 ```
 
-`input` panics on I/O errors and returns an empty string at end of input. To handle those yourself, use `try_input`, which returns `io::Result<Option<String>>` with `None` at end of input:
+`input` panics on I/O errors and returns an empty string at EOF. `try_input` returns `io::Result<Option<String>>`, with `None` at EOF:
 
 ```rust
 use python_input::try_input;
@@ -38,7 +38,7 @@ fn main() -> std::io::Result<()> {
 }
 ```
 
-Both strip the trailing `\n` or `\r\n`, and nothing else.
+Both strip a trailing `\n` or `\r\n` and keep all other whitespace.
 
 Run the examples with `cargo run --example greet` or `cargo run --example echo`.
 

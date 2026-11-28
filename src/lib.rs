@@ -1,5 +1,4 @@
-//! Python's [`input()`](https://docs.python.org/3/library/functions.html#input) for Rust:
-//! print a prompt, read a line from stdin.
+//! Python's [`input()`](https://docs.python.org/3/library/functions.html#input) for Rust.
 //!
 //! ```no_run
 //! use python_input::input;
@@ -8,19 +7,17 @@
 //! println!("Hello {name}!");
 //! ```
 //!
-//! [`input`] panics on I/O errors and returns an empty string at end of input.
-//! [`try_input`] returns errors instead and reports end of input as `None`.
+//! [`input`] panics on I/O errors and returns an empty string at EOF.
+//! [`try_input`] returns I/O errors and `None` at EOF.
 
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
 use std::io::{self, BufRead, Write};
 
-/// Prints `prompt`, then reads one line from stdin and returns it without the
-/// trailing line terminator (`\n` or `\r\n`).
-///
-/// Returns an empty string at end of input (e.g. Ctrl-D). Use [`try_input`] to
-/// tell that apart from an empty line.
+/// Prints `prompt` and reads one line from stdin, stripping a trailing `\n` or
+/// `\r\n`. Returns an empty string at EOF; use [`try_input`] to distinguish EOF
+/// from an empty line.
 ///
 /// # Panics
 ///
@@ -40,8 +37,7 @@ pub fn input(prompt: &str) -> String {
         .unwrap_or_default()
 }
 
-/// Like [`input`], but returns I/O errors instead of panicking, and `None` at
-/// end of input.
+/// Like [`input`], but returns I/O errors and `None` at EOF.
 ///
 /// # Errors
 ///
