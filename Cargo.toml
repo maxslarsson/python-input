@@ -1,6 +1,6 @@
 [package]
 name = "python-input"
-version = "0.8.0"
+version = "1.0.0"
 authors = ["Max Larsson <maxslarsson@gmail.com>"]
 edition = "2021"
 description = "Python's input() for Rust: print a prompt, read a line from stdin."
